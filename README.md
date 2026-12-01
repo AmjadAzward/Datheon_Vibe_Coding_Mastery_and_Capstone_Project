@@ -2,17 +2,19 @@
 
 A starter SaaS capstone project for the Datheon Vibe Coding Mastery program.
 
-## Included in this starter
+## Implemented features
 - Responsive marketing landing page
 - Dark/light mode toggle
-- Persisted lead capture form
+- Supabase-persisted lead capture form
 - Supabase registration, login, logout, and protected dashboard
-- Authenticated task CRUD with Supabase Realtime
-- Server-side OpenAI generation and saved AI history
-- Supabase browser client helper
+- Authenticated task create, update, complete, and delete workflows
+- Supabase Realtime updates for tasks
+- Server-side OpenAI generation with saved AI history
+- Supabase browser/server client helpers
 - Supabase SQL schema with Row Level Security policies
 - Secure server-side OpenAI API route
-- Next.js + TypeScript + Tailwind CSS foundation
+- Nexora browser icon and app metadata
+- Next.js 14, TypeScript, and Tailwind CSS foundation
 
 > Supabase and OpenAI credentials are required for live backend features.
 
@@ -86,13 +88,21 @@ Requires `OPENAI_API_KEY` on the server.
 4. Deploy and configure your custom domain.
 5. Verify HTTPS, authentication redirect URLs, database policies, and AI endpoint in production.
 
-## Suggested next milestones
-- Implement Supabase sign-up, sign-in, sign-out, and protected routes.
-- Replace local task state with authenticated Supabase CRUD.
-- Add Supabase Realtime subscriptions.
-- Persist lead form submissions.
-- Add AI generation UI and persist outputs.
-- Add automated tests, error states, and accessibility review.
+## Production deployment
+- Deployments are hosted on Vercel.
+- Production alias: `https://nexora-ai-gamma-sage.vercel.app`
+- GitHub repository: `https://github.com/AmjadAzward/Datheon_Vibe_Coding_Mastery_and_Capstone_Project`
+- Add a custom domain in Vercel, configure Supabase redirect URLs, and verify environment variables before public launch.
+
+## Verification checklist
+- Landing page renders on desktop and mobile.
+- Dark and light themes work.
+- Leads are inserted into Supabase.
+- Registration, login, logout, and protected routes work.
+- Task CRUD and Realtime updates work for the signed-in user.
+- AI prompts require authentication and return formatted results.
+- AI generations are saved to Supabase.
+- Production build completes successfully.
 
 ## Repository
-Suggested name: `Datheon_Vibe_Coding_Mastery_&_Capstone_Project`
+GitHub: `AmjadAzward/Datheon_Vibe_Coding_Mastery_and_Capstone_Project`
