@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BrainCircuit, Check, CirclePlay, Layers3, Menu, ShieldCheck, Sparkles, Workflow, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BrainCircuit, Check, CirclePlay, Layers3, Sparkles, Workflow, Zap } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LeadForm } from "@/components/lead-form";
+import { MobileMenu } from "@/components/mobile-menu";
 
 const features = [
   { icon: Layers3, title: "One clear workspace", text: "Bring projects, tasks, and team priorities together without the clutter." },
@@ -14,7 +15,7 @@ export default function Home() {
     <header className="container site-header" style={{height:82,display:"flex",alignItems:"center",justifyContent:"space-between"}}>
       <Link href="/" style={{display:"flex",alignItems:"center",gap:10,fontWeight:800,fontSize:21}}><span style={{background:"linear-gradient(135deg,#7867f5,#b28bff)",color:"white",width:36,height:36,borderRadius:12,display:"grid",placeItems:"center"}}><Sparkles size={19}/></span>Nexora<span className="gradient-text">AI</span></Link>
       <nav className="muted" style={{display:"flex",gap:28,fontSize:14}}><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#contact">Contact</a></nav>
-      <div className="site-header-actions" style={{display:"flex",gap:10,alignItems:"center"}}><ThemeToggle/><Link className="btn btn-plain auth-link" href="/login">Sign in</Link><Link className="btn btn-primary site-cta" href="/dashboard" aria-label="Open workspace"><span className="site-cta-full">Open workspace</span><span className="site-cta-short">Open</span><ArrowUpRight size={16}/></Link></div>
+      <div className="site-header-actions" style={{display:"flex",gap:10,alignItems:"center"}}><ThemeToggle/><MobileMenu/><Link className="btn btn-plain auth-link" href="/login">Sign in</Link><Link className="btn btn-primary site-cta" href="/dashboard" aria-label="Open workspace"><span className="site-cta-full">Open workspace</span><span className="site-cta-short">Open</span><ArrowUpRight size={16}/></Link></div>
     </header>
 
     <section className="grid-bg hero-section" style={{padding:"82px 0 90px",borderTop:"1px solid var(--line)",borderBottom:"1px solid var(--line)"}}>

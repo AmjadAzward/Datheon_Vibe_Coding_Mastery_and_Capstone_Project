@@ -19,10 +19,16 @@ button,input,textarea { font:inherit; }
 .btn-plain { background:var(--panel); color:var(--text); }
 .grid-bg { background-image:radial-gradient(#8e83ee22 1px,transparent 1px); background-size:22px 22px; }
 .site-cta-short { display:none; }
+.mobile-menu { display:none; }
 
 @media (max-width:760px) {
   .site-header { height:72px !important; }
-  .site-header nav, .site-header .auth-link { display:none !important; }
+  .site-header > nav, .site-header .auth-link, .site-header .site-cta { display:none !important; }
+  .mobile-menu { display:block; position:relative; }
+  .mobile-menu-toggle { width:42px; height:42px; padding:0 !important; }
+  .mobile-menu-panel { position:absolute; top:calc(100% + 10px); right:0; z-index:20; width:min(280px, calc(100vw - 32px)); padding:8px; border:1px solid var(--line); border-radius:14px; background:var(--panel); box-shadow:0 16px 40px #17182722; }
+  .mobile-menu-panel a { display:block; padding:12px; border-radius:9px; font-size:14px; font-weight:600; }
+  .mobile-menu-panel a:hover, .mobile-menu-panel a:focus-visible { background:var(--bg); outline:none; }
   .hero-section { padding:60px 0 !important; }
   .hero-preview-grid { grid-template-columns:1fr !important; }
   .hero-preview-grid > aside { display:none; }
