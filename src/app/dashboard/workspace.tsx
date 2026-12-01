@@ -78,12 +78,12 @@ export function DashboardWorkspace({ userId, displayName }: { userId:string; dis
 
   return <main className="container" style={{padding:"25px 0 70px"}}>
     <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:35}}><Link href="/" style={{fontWeight:800,fontSize:20}}>✦ Nexora<span className="gradient-text">AI</span></Link><div style={{display:"flex",gap:10}}><ThemeToggle/><button className="btn btn-plain" type="button" onClick={logout}><LogOut size={15}/> Logout</button></div></header>
-    <div style={{display:"grid",gridTemplateColumns:"220px 1fr",gap:25}}>
-      <aside className="panel" style={{padding:18,height:"fit-content"}}><div className="muted" style={{fontSize:11,fontWeight:800,letterSpacing:1}}>WORKSPACE</div>{[[LayoutDashboard,"Overview"],[FolderKanban,"Projects"],[ListTodo,"My tasks"]].map(([Icon,label]:any,i)=><div key={label} style={{display:"flex",gap:10,padding:"13px 8px",color:i===0?"var(--accent)":"var(--muted)",fontSize:14}}><Icon size={17}/>{label}</div>)}</aside>
+    <div className="workspace-layout" style={{display:"grid",gridTemplateColumns:"220px 1fr",gap:25}}>
+      <aside className="panel workspace-sidebar" style={{padding:18,height:"fit-content"}}><div className="muted" style={{fontSize:11,fontWeight:800,letterSpacing:1}}>WORKSPACE</div>{[[LayoutDashboard,"Overview"],[FolderKanban,"Projects"],[ListTodo,"My tasks"]].map(([Icon,label]:any,i)=><div key={label} style={{display:"flex",gap:10,padding:"13px 8px",color:i===0?"var(--accent)":"var(--muted)",fontSize:14}}><Icon size={17}/>{label}</div>)}</aside>
       <section><div className="muted" style={{fontSize:13}}>YOUR WORKSPACE / OVERVIEW</div><h1 style={{fontSize:34,letterSpacing:-1,margin:"9px 0"}}>Welcome, {displayName}</h1><p className="muted">A focused place to keep your next steps moving.</p>
         {error && <p role="alert" style={{color:"#ef6a6a",fontSize:13}}>{error}</p>}
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:12,margin:"25px 0"}}>{[["Open tasks",String(tasks.filter(t=>!t.is_complete).length)],["Completed",String(tasks.filter(t=>t.is_complete).length)],["Total tasks",String(tasks.length)]].map(([a,b])=><div className="panel" key={a} style={{padding:18}}><div className="muted" style={{fontSize:12}}>{a}</div><b style={{fontSize:29,display:"block",marginTop:7}}>{b}</b></div>)}</div>
-        <div className="panel" style={{padding:22}}>
+        <div className="panel task-panel" style={{padding:22}}>
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10}}><h2 style={{margin:0,fontSize:19}}>My tasks</h2>{loading&&<span className="muted" style={{fontSize:12}}>Loading...</span>}</div>
           <form onSubmit={addTask} style={{display:"flex",gap:9,margin:"20px 0"}}><input required value={newTask} onChange={e=>setNewTask(e.target.value)} placeholder="Add a task..." style={{flex:1,minWidth:0,padding:12,borderRadius:10,border:"1px solid var(--line)",background:"var(--bg)",color:"var(--text)"}}/><button className="btn btn-primary" type="submit"><Plus size={16}/> Add</button></form>
           {tasks.map(task=><div key={task.id} style={{display:"flex",alignItems:"center",gap:12,padding:"14px 0",borderTop:"1px solid var(--line)"}}><input type="checkbox" checked={task.is_complete} onChange={()=>updateTask(task)}/><span style={{flex:1,textDecoration:task.is_complete?"line-through":"none",color:task.is_complete?"var(--muted)":"var(--text)"}}>{task.title}</span><button aria-label="Delete task" onClick={()=>deleteTask(task.id)} style={{background:"transparent",border:0,color:"var(--muted)",cursor:"pointer"}}><Trash2 size={16}/></button></div>)}
@@ -98,6 +98,5 @@ export function DashboardWorkspace({ userId, displayName }: { userId:string; dis
         </div>
       </section>
     </div>
-    <style jsx>{`@media(max-width:700px){main>div{grid-template-columns:1fr!important}aside{display:none}}`}</style>
   </main>;
 }

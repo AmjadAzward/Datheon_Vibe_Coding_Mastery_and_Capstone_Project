@@ -18,8 +18,47 @@ button,input,textarea { font:inherit; }
 .btn-primary:hover { transform:translateY(-2px); }
 .btn-plain { background:var(--panel); color:var(--text); }
 .grid-bg { background-image:radial-gradient(#8e83ee22 1px,transparent 1px); background-size:22px 22px; }
+.site-cta-short { display:none; }
 
-@media (max-width:700px) {
-  header nav { display:none !important; }
-  header .auth-link { display:none; }
+@media (max-width:760px) {
+  .site-header { height:72px !important; }
+  .site-header nav, .site-header .auth-link { display:none !important; }
+  .hero-section { padding:60px 0 !important; }
+  .hero-preview-grid { grid-template-columns:1fr !important; }
+  .hero-preview-grid > aside { display:none; }
+  .workspace-layout { grid-template-columns:1fr !important; }
+  .workspace-sidebar { display:none; }
+  .content-section, .contact-section { padding-block:60px !important; }
+  .workflow-section { padding-block:55px !important; }
+}
+
+@media (max-width:540px) {
+  .container { width:min(100% - 32px, 1120px); }
+  .site-header { gap:8px; }
+  .site-header > a { gap:7px !important; font-size:19px !important; }
+  .site-header-actions { gap:7px !important; }
+  .site-header-actions .btn { padding:10px 12px; }
+  .site-cta { font-size:13px; white-space:nowrap; }
+  .hero-title { font-size:clamp(38px, 12vw, 56px) !important; letter-spacing:-2px !important; }
+  .hero-title br { display:none; }
+  .hero-section .container > p { font-size:16px !important; }
+  .hero-section .panel { margin-top:42px !important; padding:10px !important; }
+  .preview-stats { grid-template-columns:1fr !important; }
+  .preview-stats > .panel { display:flex; align-items:center; justify-content:space-between; }
+  .preview-stats > .panel b { margin-top:0 !important; }
+  .section-title { font-size:clamp(28px, 8vw, 36px) !important; letter-spacing:-1px !important; }
+  .workflow-section .container { gap:28px !important; }
+  .workflow-section .panel { padding:16px !important; }
+  .contact-section > .panel { padding:22px !important; }
+  .site-footer { flex-direction:column; gap:9px; }
+  .workspace-layout > section h1 { font-size:29px !important; }
+  .task-panel { padding:16px !important; }
+  .task-panel form .btn { padding-inline:12px; }
+  .workspace-layout > section > .panel:last-child { padding:16px !important; }
+}
+
+@media (max-width:360px) {
+  .site-cta-full { display:none; }
+  .site-cta-short { display:inline; }
+  .site-cta { gap:5px; padding-inline:10px !important; }
 }
